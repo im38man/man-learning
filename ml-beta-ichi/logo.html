@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<body style="background: #0b0f19; display: flex; justify-content: center; align-items: center; height: 100vh;">
+
+  <!-- KODE LOGO SVG (Bisa disimpan langsung sebagai Gambar) -->
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 100" width="450" height="100">
+    <defs>
+      <!-- Efek Cahaya Neon Pink -->
+      <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="3" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+      <!-- Gradasi Warna Tulisan -->
+      <linearGradient id="pink-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" style="stop-color:#ff2e93;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#ff61b0;stop-opacity:1" />
+      </linearGradient>
+    </defs>
+
+    <!-- Tulisan MAN (Putih Elegan) -->
+    <text x="20" y="65" fill="#ffffff" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="800" font-size="42" letter-spacing="2">MAN</text>
+    
+    <!-- Garis Pembatas Strip (-) -->
+    <text x="135" y="62" fill="url(#pink-grad)" font-family="'Segoe UI', sans-serif" font-weight="800" font-size="42" filter="url(#neon-glow)">-</text>
+    
+    <!-- Tulisan LEARNING (Neon Pink Gradasi) -->
+    <text x="165" y="65" fill="url(#pink-grad)" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="800" font-size="42" letter-spacing="1" filter="url(#neon-glow)">LEARNING</text>
+    
+    <!-- Titik Dot Aesthetic -->
+    <circle cx="415" cy="60" r="6" fill="#ffffff" />
+  </svg>
+
+</body>
+</html>

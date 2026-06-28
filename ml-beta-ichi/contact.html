@@ -1,0 +1,365 @@
+<!DOCTYPE HTML>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact, Profile & Testimoni :: MAN-LEARNING.</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23ff2e93'/><text x='50%25' y='65%25' fill='%23fff' font-weight='bold' font-size='40' text-anchor='middle'>M</text></svg>">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff2e93;
+            --hover-pink: #ff61b0;
+            --bg-dark-body: #0b0f19;
+            --bg-dark-card: #161b26;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark-body);
+            color: #f8fafc;
+            padding-top: 110px;
+        }
+
+        /* NAVBAR (Glassmorphism) */
+        .navbar-elegant {
+            background: rgba(22, 27, 38, 0.8) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .navbar-brand svg { transition: transform 0.3s ease; }
+        .navbar-brand:hover svg { transform: scale(1.03); }
+
+        .nav-link-elegant {
+            color: #94a3b8 !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        .nav-link-elegant:hover, .nav-item.active .nav-link-elegant {
+            color: #fff !important;
+            background: rgba(255, 46, 147, 0.15);
+        }
+        
+        .navbar-toggler {
+            filter: invert(1);
+        }
+        
+        .btn-logout {
+            color: #ef4444 !important;
+            font-weight: 600;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 8px;
+            padding: 0.5rem 1.2rem !important;
+            transition: all 0.2s ease;
+        }
+        .btn-logout:hover {
+            background-color: #ef4444;
+            color: #fff !important;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        /* CARD COMPONENT WITH NEON GLOW */
+        .hover-img {
+            border: 1px solid var(--border-color) !important;
+            border-radius: 16px;
+            background: var(--bg-dark-card);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-img:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 46, 147, 0.5) !important;
+            box-shadow: 0 12px 30px rgba(255, 46, 147, 0.25) !important;
+        }
+
+        /* FORM COMPONENT */
+        .search-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .search-wrapper i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            transition: color 0.3s;
+        }
+        .search-input {
+            width: 100%;
+            background-color: var(--bg-dark-card);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            border-radius: 14px;
+            padding: 14px 20px 14px 55px;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 20px rgba(255, 46, 147, 0.25);
+            background-color: var(--bg-dark-card);
+            color: #fff;
+        }
+        .search-input::placeholder {
+            color: #475569;
+        }
+        .search-wrapper:focus-within i {
+            color: var(--primary-pink);
+        }
+
+        /* SOCIAL MEDIA LINK */
+        .social-link {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .social-link:hover {
+            background: rgba(255, 46, 147, 0.15);
+            border-color: var(--primary-pink);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .text-pink { color: var(--primary-pink) !important; }
+        .rgba-pink-bg { background-color: rgba(255, 46, 147, 0.12) !important; }
+        .text-muted-elegant { color: #64748b !important; }
+        .fs-7 { font-size: 0.78rem !important; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-elegant fixed-top py-2">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="main.html">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 60" width="190" height="40">
+                    <defs>
+                        <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="2" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                        <linearGradient id="pink-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#ff2e93;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ff61b0;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <text x="5" y="42" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="32" letter-spacing="1">MAN</text>
+                    <text x="92" y="40" fill="url(#pink-grad)" font-family="sans-serif" font-weight="800" font-size="32" filter="url(#neon-glow)">-</text>
+                    <text x="112" y="42" fill="url(#pink-grad)" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="32" filter="url(#neon-glow)">LEARNING</text>
+                    <circle cx="320" cy="38" r="4" fill="#ffffff" />
+                </svg>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item"><a class="nav-link nav-link-elegant" href="main.html">Halaman Utama</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-elegant" href="search.html">Cari Pelajaran Sekarang</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-elegant" href="categories.html">Kategori</a></li>
+                    <li class="nav-item active"><a class="nav-link nav-link-elegant" href="contact.html">Hubungi & Kontak Saya</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-elegant" href="faq.html">FAQ</a></li>
+                </ul>
+                <div class="d-flex">
+                    <a href="../index.html" class="nav-link btn-logout d-flex align-items-center gap-1">
+                        <i class="ri-logout-box-r-line"></i> KELUAR
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        
+        <!-- ==========================================
+           SECTION 1: PROFILE SINGKAT (ABOUT ME)
+           ========================================== -->
+        <div class="row justify-content-center mb-5 pb-2">
+            <div class="col-lg-10">
+                <div class="card hover-img shadow-lg border-0 p-4 p-md-5">
+                    <div class="row align-items-center g-4">
+                        <!-- Kolom Foto Profile -->
+                        <div class="col-md-4 text-center">
+                            <div class="position-relative d-inline-block">
+                                <!-- Silakan ganti URL gambar ini dengan foto profil asli kamu -->
+                                <img src="img/me.png" 
+                                     alt="Foto Profile" 
+                                     class="img-fluid rounded-circle border border-3 p-1" 
+                                     style="border-color: var(--primary-pink) !important; width: 180px; height: 180px; object-fit: cover;">
+                                <span class="position-absolute bottom-0 end-0 bg-success border border-2 border-dark rounded-circle p-2" title="Online"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Kolom Detail Data Diri -->
+                        <div class="col-md-8">
+                            <span class="badge rgba-pink-bg text-pink fs-7 py-1 px-3 lh-sm mb-2 text-uppercase fw-bold">Developer & Creator</span>
+                            <h2 class="text-white fw-bold mb-1">Muhamad Firman Hidayat</h2>
+                            <p class="text-muted-elegant mb-3">@frmn.h__ • Trader & Developer</p>
+                            
+                            <p class="text-white-50 fs-6 lh-base mb-4">
+                                Halo! Saya adalah pengembang dan pengelola platform <span class="text-pink fw-semibold">MAN-LEARNING</span>. Saya profesional dibidang front-end, dan sedang memperdalam ilmu back-end. <span class="text-white fw-medium">penyemangat saya 松本ももな dari (Takane no Nadeshiko)</span>.
+                            </p>
+                            
+                            <!-- Informasi Tambahan (Metadata Diri) -->
+                            <div class="row g-2 mb-4 text-white-50 fs-7">
+                                <div class="col-sm-6 d-flex align-items-center gap-2">
+                                    <i class="ri-map-pin-2-line text-pink"></i> Bandung, Indonesia
+                                </div>
+                                <div class="col-sm-6 d-flex align-items-center gap-2">
+                                    <i class="ri-braces-line text-pink"></i> HTML, CSS, JS, MYSQL
+                                </div>
+                                <div class="col-sm-6 d-flex align-items-center gap-2">
+                                    <i class="ri-heart-3-line text-pink"></i> 高嶺のなでしこ
+                                </div>
+                                <div class="col-sm-6 d-flex align-items-center gap-2">
+                                    <i class="ri-global-line text-pink"></i> mansekai.project
+                                </div>
+                            </div>
+                            
+                            <!-- Jejaring Sosial -->
+                            <div class="d-flex gap-2">
+                                <a href="#" class="social-link" title="Github"><i class="ri-github-fill fs-5"></i></a>
+                                <a href="#" class="social-link" title="Instagram"><i class="ri-instagram-line fs-5"></i></a>
+                                <a href="#" class="social-link" title="Twitter / X"><i class="ri-twitter-x-fill fs-5"></i></a>
+                                <a href="#" class="social-link" title="LinkedIn"><i class="ri-linkedin-box-fill fs-5"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+           SECTION 2: CONTACT FORM (GET IN TOUCH)
+           ========================================== -->
+        <div class="row justify-content-center mb-5 pb-4">
+            <div class="col-lg-10">
+                <div class="card hover-img shadow-lg border-0 p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <span class="badge rgba-pink-bg text-pink fs-7 py-1 px-3 lh-sm mb-2 text-uppercase fw-bold">Hubungi Kami</span>
+                        <h2 class="text-white fw-bold mt-2">Get In Touch</h2>
+                        <p class="text-muted-elegant">Punya pertanyaan, saran, atau ingin bekerja sama? Kirimkan pesan Anda langsung ke email kami.</p>
+                    </div>
+
+                    <form action="https://formspree.io/f/mbdvybdn" method="POST">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label text-white-50 fs-7 fw-semibold">Nama Lengkap</label>
+                                <div class="search-wrapper">
+                                    <i class="ri-user-line"></i>
+                                    <input type="text" name="name" class="search-input" placeholder="Masukkan nama Anda" style="padding-left: 45px;" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-white-50 fs-7 fw-semibold">Alamat Email</label>
+                                <div class="search-wrapper">
+                                    <i class="ri-mail-line"></i>
+                                    <input type="email" name="email" class="search-input" placeholder="nama@email.com" style="padding-left: 45px;" required>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label text-white-50 fs-7 fw-semibold">Subjek</label>
+                                <div class="search-wrapper">
+                                    <i class="ri-bookmark-line"></i>
+                                    <input type="text" name="subject" class="search-input" placeholder="Topik pesan Anda" style="padding-left: 45px;" required>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label text-white-50 fs-7 fw-semibold">Pesan Anda</label>
+                                <div class="search-wrapper">
+                                    <textarea name="message" rows="5" class="search-input" placeholder="Tuliskan pesan atau pertanyaan Anda di sini..." style="padding-left: 20px; height: auto;" required></textarea>
+                                </div>
+                            </div>
+                            <div class="col-12 text-end mt-2">
+                                <button type="submit" class="btn w-100 py-3 fw-bold text-white d-flex align-items-center justify-content-center gap-2" 
+                                        style="background: linear-gradient(135deg, var(--primary-pink), var(--hover-pink)); border-radius: 12px; box-shadow: 0 4px 15px rgba(255, 46, 147, 0.4); border: none;">
+                                    <i class="ri-send-plane-fill"></i> Kirim Pesan Sekarang
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 
+        <div class="text-center mb-4 pt-2">
+            <span class="badge rgba-pink-bg text-pink fs-7 py-1 px-3 lh-sm mb-2 text-uppercase fw-bold">Testimoni</span>
+            <h2 class="text-white fw-bold mt-2">Apa Kata Mereka?</h2>
+            <p class="text-muted-elegant">Ulasan jujur dari pengguna platform MAN-LEARNING.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">]
+            <div class="col-md-4">
+                <div class="card h-100 p-4 hover-img border-0 shadow-sm">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="https://i.pravatar.cc/100?img=5" alt="User" class="rounded-circle border border-2 border-dark" width="50" height="50">
+                        <div>
+                            <h6 class="text-white fw-semibold mb-0">Rizky Pratama</h6>
+                            <span class="text-pink fs-7 fw-medium">Mahasiswa</span>
+                        </div>
+                    </div>
+                    <p class="text-muted-elegant fs-7 lh-base mb-0">
+                        "UI/UX nya keren banget! Tema dark mode dengan aksen pink neon bikin betah lama-lama belajar di platform ini tanpa bikin mata lelah."
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 hover-img border-0 shadow-sm">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="https://i.pravatar.cc/100?img=9" alt="User" class="rounded-circle border border-2 border-dark" width="50" height="50">
+                        <div>
+                            <h6 class="text-white fw-semibold mb-0">Siti Aminah</h6>
+                            <span class="text-pink fs-7 fw-medium">Web Developer</span>
+                        </div>
+                    </div>
+                    <p class="text-muted-elegant fs-7 lh-base mb-0">
+                        "Sangat interaktif dan performanya ringan sekali. Fitur paginasinya mulus, mencari materi atau konten idola jadi jauh lebih seru!"
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 p-4 hover-img border-0 shadow-sm">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="https://i.pravatar.cc/100?img=12" alt="User" class="rounded-circle border border-2 border-dark" width="50" height="50">
+                        <div>
+                            <h6 class="text-white fw-semibold mb-0">Budi Santoso</h6>
+                            <span class="text-pink fs-7 fw-medium">Wota Enthusiast</span>
+                        </div>
+                    </div>
+                    <p class="text-muted-elegant fs-7 lh-base mb-0">
+                        "Terima kasih MAN-LEARNING, sekarang update info seputar lagu, perform, dan idol favorit jadi lebih terstruktur dan rapi desainnya!"
+                    </p>
+                </div>
+            </div>
+        </div>
+        -->
+
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

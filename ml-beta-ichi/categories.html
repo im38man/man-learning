@@ -1,0 +1,611 @@
+<!DOCTYPE HTML>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kategori :: MAN-LEARNING.</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23ff2e93'/><text x='50%25' y='65%25' fill='%23fff' font-weight='bold' font-size='40' text-anchor='middle'>M</text></svg>">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff2e93;
+            --hover-pink: #ff61b0;
+            --bg-dark-body: #0b0f19;
+            --bg-dark-card: #161b26;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark-body);
+            color: #f8fafc;
+            padding-top: 110px;
+        }
+
+        /* NAVBAR (Glassmorphism) */
+        .navbar-elegant {
+            background: rgba(22, 27, 38, 0.8) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .navbar-brand svg { transition: transform 0.3s ease; }
+        .navbar-brand:hover svg { transform: scale(1.03); }
+
+        .nav-link-elegant {
+            color: #94a3b8 !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        .nav-link-elegant:hover, .nav-item.active .nav-link-elegant {
+            color: #fff !important;
+            background: rgba(255, 46, 147, 0.15);
+        }
+        
+        .navbar-toggler { filter: invert(1); }
+        
+        .btn-logout {
+            color: #ef4444 !important;
+            font-weight: 600;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 8px;
+            padding: 0.5rem 1.2rem !important;
+            transition: all 0.2s ease;
+        }
+        .btn-logout:hover {
+            background-color: #ef4444;
+            color: #fff !important;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        /* FILTER BUTTONS */
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            padding: 8px 20px;
+            font-size: 0.88rem;
+            border-radius: 30px;
+            cursor: pointer;
+            color: #94a3b8;
+            transition: all 0.2s ease;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background-color: rgba(255, 46, 147, 0.15);
+            border-color: var(--primary-pink);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(255, 46, 147, 0.25);
+        }
+
+        /* GALLERY CARD STYLE */
+        .gallery-item {
+            border: 1px solid var(--border-color) !important;
+            border-radius: 16px;
+            background: var(--bg-dark-card);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s;
+        }
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(255, 46, 147, 0.1);
+            border-color: rgba(255, 46, 147, 0.3) !important;
+        }
+        .gallery-img-wrapper {
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.06);
+        }
+        .tag-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(4px);
+            color: var(--primary-pink);
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 46, 147, 0.3);
+        }
+        .gallery-info {
+            padding: 20px;
+        }
+        .gallery-info h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .gallery-info p {
+            font-size: 0.88rem;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+        .gallery-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+        .gallery-meta .uploader {
+            color: var(--hover-pink);
+            font-weight: 600;
+        }
+
+        /* LIGHTBOX POP-UP bertema Dark-Neon */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(7, 10, 17, 0.95);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+        .lightbox-content {
+            background-color: var(--bg-dark-card);
+            border: 1px solid var(--border-color);
+            max-width: 950px;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        @media(max-width: 768px) {
+            .lightbox-content {
+                flex-direction: column;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+        }
+        .lightbox-img-pane {
+            flex: 1.3;
+            height: 480px;
+            background-color: #020617;
+            position: relative;
+        }
+        .lightbox-img-pane img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.2s ease-in-out;
+        }
+        @media(max-width: 768px) {
+            .lightbox-img-pane {
+                height: 230px;
+                flex: none;
+            }
+        }
+        
+        /* SLIDER BUTTONS */
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(11, 15, 25, 0.7);
+            backdrop-filter: blur(4px);
+            color: #fff;
+            border: 1px solid var(--border-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.1rem;
+            z-index: 15;
+        }
+        .slider-arrow:hover {
+            background-color: var(--primary-pink);
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 10px var(--primary-pink);
+        }
+        .prev-arrow { left: 15px; }
+        .next-arrow { right: 15px; }
+
+        .slider-counter {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 46, 147, 0.15);
+            backdrop-filter: blur(4px);
+            color: var(--hover-pink);
+            border: 1px solid rgba(255, 46, 147, 0.3);
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 15;
+        }
+
+        .lightbox-desc-pane {
+            flex: 1;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        @media(max-width: 768px) {
+            .lightbox-desc-pane { padding: 25px; }
+        }
+        .lb-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            color: #64748b;
+            cursor: pointer;
+            transition: color 0.2s;
+            z-index: 10;
+        }
+        .lb-close:hover { color: var(--primary-pink); }
+        
+        .lb-tag {
+            color: var(--primary-pink);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .lb-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+        .lb-story {
+            font-size: 0.88rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            border-left: 3px solid var(--primary-pink);
+            padding-left: 15px;
+            line-height: 1.6;
+        }
+        .lb-details {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+        .lb-details strong { color: #cbd5e1; }
+        
+        .lb-btn {
+            display: inline-block;
+            background-color: rgba(255, 46, 147, 0.15);
+            color: var(--hover-pink) !important;
+            border: 1px solid rgba(255, 46, 147, 0.3);
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: all 0.2s;
+        }
+        .lb-btn:hover {
+            background-color: var(--primary-pink);
+            color: #fff !important;
+            box-shadow: 0 0 15px rgba(255, 46, 147, 0.4);
+        }
+
+        .text-pink { color: var(--primary-pink) !important; }
+        .rgba-pink-bg { background-color: rgba(255, 46, 147, 0.12) !important; }
+        .text-muted-elegant { color: #64748b !important; }
+        .fs-7 { font-size: 0.78rem !important; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-elegant fixed-top py-2">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="main.html">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 60" width="190" height="40">
+                    <defs>
+                        <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="2" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                        <linearGradient id="pink-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#ff2e93;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ff61b0;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <text x="5" y="42" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="32" letter-spacing="1">MAN</text>
+                    <text x="92" y="40" fill="url(#pink-grad)" font-family="sans-serif" font-weight="800" font-size="32" filter="url(#neon-glow)">-</text>
+                    <text x="112" y="42" fill="url(#pink-grad)" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="32" filter="url(#neon-glow)">LEARNING</text>
+                    <circle cx="320" cy="38" r="4" fill="#ffffff" />
+                </svg>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item"><a class="nav-link nav-link-elegant" href="main.html">Halaman Utama</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-elegant" href="search.html">Cari Pelajaran Sekarang</a></li>
+                    <li class="nav-item active"><a class="nav-link nav-link-elegant" href="categories.html">Kategori</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-elegant" href="contact.html">Hubungi & Kontak Saya</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-elegant" href="faq.html">FAQ</a></li>
+                </ul>
+                <div class="d-flex">
+                    <a href="../index.html" class="nav-link btn-logout d-flex align-items-center gap-1">
+                        <i class="ri-logout-box-r-line"></i> KELUAR
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER & FILTER -->
+    <div class="container my-5">
+        <div class="text-center mb-5">
+            <span class="badge rgba-pink-bg text-pink fs-7 py-1 px-3 lh-sm mb-2 text-uppercase fw-bold">Saya Suka Belajar</span>
+            <h1 class="text-white fw-bold mt-2">Kategori Filter</h1>
+            <p class="text-muted-elegant mx-auto" style="max-width: 550px;">
+                Menyimpan seluruh video pembalajaran yang telah ditonton dan dipelajari oleh admin.
+            </p>
+        </div>
+        
+        <div class="d-flex justify-content-center gap-2 mb-5 flex-wrap">
+            <button class="filter-btn active" onclick="filterGallery('semua')">Semua Kategori</button>
+            <button class="filter-btn" onclick="filterGallery('teknologi')">IT</button>
+            <button class="filter-btn" onclick="filterGallery('keuangan')">Keuangan & Investasi</button>
+            <button class="filter-btn" onclick="filterGallery('olahraga')">Olahraga</button>
+        </div>
+
+        <!-- GRID GALERI -->
+        <div class="row g-4" id="galleryGrid">
+            <!-- Item 1: IT -->
+<div class="col-md-6 col-lg-4 gallery-card-wrapper" data-category="teknologi">
+    <div class="gallery-item h-100" onclick="openLightbox(this)">
+        <div class="gallery-img-wrapper">
+            <span class="tag-category">IT</span>
+            <img class="gallery-img" src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80">
+        </div>
+        <div class="gallery-info">
+            <h3>Mastering Web Development</h3>
+            <p>Eksplorasi mendalam mengenai framework modern untuk membangun aplikasi web yang responsif.</p>
+            <div class="gallery-meta">
+                <span>Oleh <span class="uploader">ManLearning_Dev</span></span>
+                <span>Juni 2026</span>
+            </div>
+        </div>
+        <script type="application/json" class="album-data">
+            {
+                "images": [
+                    "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80"
+                ],
+                "story": "Belajar banyak tentang arsitektur komponen dan state management. Tantangan terbesar adalah optimasi performa agar loading time tetap cepat meski fitur kompleks."
+            }
+        </script>
+    </div>
+</div>
+
+<!-- Item 2: Keuangan & Investasi -->
+<div class="col-md-6 col-lg-4 gallery-card-wrapper" data-category="keuangan">
+    <div class="gallery-item h-100" onclick="openLightbox(this)">
+        <div class="gallery-img-wrapper">
+            <span class="tag-category">Keuangan & Investasi</span>
+            <img class="gallery-img" src="https://images.unsplash.com/photo-1579532526344-f852b7b51b2a?auto=format&fit=crop&w=1000&q=80">
+        </div>
+        <div class="gallery-info">
+            <h3>Strategi Financial Freedom</h3>
+            <p>Mempelajari teknik alokasi aset dan diversifikasi investasi jangka panjang yang aman.</p>
+            <div class="gallery-meta">
+                <span>Oleh <span class="uploader">ManFinance_ID</span></span>
+                <span>Mei 2026</span>
+            </div>
+        </div>
+        <script type="application/json" class="album-data">
+            {
+                "images": [
+                    "https://images.unsplash.com/photo-1579532526344-f852b7b51b2a?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1590283603385-17ffe4501980?auto=format&fit=crop&w=1000&q=80"
+                ],
+                "story": "Kunci utama adalah konsistensi. Setelah mempelajari siklus pasar, saya jadi lebih paham kenapa diversifikasi ke berbagai instrumen (saham, obligasi, emas) sangat krusial untuk menekan risiko."
+            }
+        </script>
+    </div>
+</div>
+
+<!-- Item 3: Olahraga -->
+<div class="col-md-6 col-lg-4 gallery-card-wrapper" data-category="olahraga">
+    <div class="gallery-item h-100" onclick="openLightbox(this)">
+        <div class="gallery-img-wrapper">
+            <span class="tag-category">Olahraga</span>
+            <img class="gallery-img" src="https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&fit=crop&w=1000&q=80">
+        </div>
+        <div class="gallery-info">
+            <h3>High Intensity Training</h3>
+            <p>Rutinitas latihan fisik untuk meningkatkan stamina dan ketangkasan tubuh secara keseluruhan.</p>
+            <div class="gallery-meta">
+                <span>Oleh <span class="uploader">ManActive_Fit</span></span>
+                <span>Juni 2026</span>
+            </div>
+        </div>
+        <script type="application/json" class="album-data">
+            {
+                "images": [
+                    "https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80"
+                ],
+                "story": "Minggu ketiga program latihan terasa sangat berat, tapi progress daya tahan jantung (cardio) sudah mulai terlihat signifikan. Fokus utama saat ini adalah memperbaiki form gerakan agar terhindar dari cedera."
+            }
+        </script>
+    </div>
+</div>
+
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL (Pop-up Detail) -->
+    <div class="lightbox" id="lightboxModal">
+        <div class="lightbox-content">
+            <span class="lb-close" onclick="closeLightbox()"><i class="ri-close-line"></i></span>
+            <div class="lightbox-img-pane">
+                <img id="lbImg" src="" alt="Detail Dokumentasi">
+                <!-- Navigasi Slider -->
+                <button class="slider-arrow prev-arrow" onclick="prevSlide(event)" aria-label="Sebelumnya">
+                    <i class="ri-arrow-left-s-line"></i>
+                </button>
+                <button class="slider-arrow next-arrow" onclick="nextSlide(event)" aria-label="Selanjutnya">
+                    <i class="ri-arrow-right-s-line"></i>
+                </button>
+                <!-- Indikator Slide -->
+                <div class="slider-counter" id="lbCounter">1 / 1</div>
+            </div>
+            <div class="lightbox-desc-pane">
+                <div>
+                    <span class="lb-tag" id="lbLoc">Kategori</span>
+                    <h2 class="lb-title" id="lbTitle">Judul Momen</h2>
+                    <p class="lb-story" id="lbStory">Cerita keseruan event...</p>
+                    <div class="lb-details">
+                        <p class="mb-1"><strong>Uploader:</strong> <span id="lbPhoto" class="text-pink">Nama</span></p>
+                        <p class="mb-0"><strong>Waktu Event:</strong> <span id="lbDate">Tanggal</span></p>
+                    </div>
+                </div>
+                <a href="main.html" class="lb-btn"><i class="ri-discuss-line me-1"></i> Diskusikan di Forum</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-4 mt-5" style="border-top: 1px solid var(--border-color); background: rgba(22, 27, 38, 0.4);">
+        <p class="text-muted-elegant mb-0 fs-7">&copy; 2026 MAN-LEARNING. Mansekai project.</p>
+    </footer>
+
+    <!-- Bootstrap 5 JS & Logika Slider Interaktif -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentAlbumImages = [];
+        let currentImageIndex = 0;
+
+        // Fungsi Filter Kategori 
+        function filterGallery(category) {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const wrappers = document.querySelectorAll('.gallery-card-wrapper');
+            wrappers.forEach(wrapper => {
+                if (category === 'semua') {
+                    wrapper.style.display = 'block';
+                } else {
+                    if (wrapper.getAttribute('data-category') === category) {
+                        wrapper.style.display = 'block';
+                    } else {
+                        wrapper.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Membuka Lightbox Modal
+        function openLightbox(element) {
+            const jsonElement = element.querySelector('.album-data');
+            const albumData = JSON.parse(jsonElement.textContent);
+
+            currentAlbumImages = albumData.images;
+            currentImageIndex = 0;
+
+            const category = element.querySelector('.tag-category').innerText;
+            const title = element.querySelector('.gallery-info h3').innerText;
+            const uploader = element.querySelector('.uploader').innerText;
+            const date = element.querySelector('.gallery-meta span:last-child').innerText;
+
+            document.getElementById('lbLoc').innerText = category;
+            document.getElementById('lbTitle').innerText = title;
+            document.getElementById('lbStory').innerText = albumData.story;
+            document.getElementById('lbPhoto').innerText = uploader;
+            document.getElementById('lbDate').innerText = date;
+
+            updateSlideContent();
+
+            document.getElementById('lightboxModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        // Update Konten Slide Foto
+        function updateSlideContent() {
+            if (currentAlbumImages.length === 0) return;
+            const lbImg = document.getElementById('lbImg');
+            lbImg.style.opacity = '0';
+
+            setTimeout(() => {
+                lbImg.src = currentAlbumImages[currentImageIndex];
+                document.getElementById('lbCounter').innerText = `${currentImageIndex + 1} / ${currentAlbumImages.length}`;
+                lbImg.style.opacity = '1';
+            }, 150);
+        }
+
+        function nextSlide(event) {
+            if (event) event.stopPropagation();
+            currentImageIndex = (currentImageIndex + 1) % currentAlbumImages.length;
+            updateSlideContent();
+        }
+
+        function prevSlide(event) {
+            if (event) event.stopPropagation();
+            currentImageIndex = (currentImageIndex - 1 + currentAlbumImages.length) % currentAlbumImages.length;
+            updateSlideContent();
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').style.display = 'none';
+            document.body.style.overflow = 'auto'; 
+        }
+
+        // Tutup jika area luar diklik
+        window.onclick = function(event) {
+            const modal = document.getElementById('lightboxModal');
+            if (event.target === modal) {
+                closeLightbox();
+            }
+        }
+
+        // Kontrol Keyboard
+        window.addEventListener('keydown', function(event) {
+            const modal = document.getElementById('lightboxModal');
+            if (modal.style.display === 'flex') {
+                if (event.key === 'ArrowRight') nextSlide();
+                else if (event.key === 'ArrowLeft') prevSlide();
+                else if (event.key === 'Escape') closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
